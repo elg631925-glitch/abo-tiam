@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abo Tiam Store</title>
+    
+    <!-- 🎨 أولاً: قسم التصميم والمظهر (CSS) -->
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #f8fafc;
+        }
+
+        /* كرت الترحيب الزجاجي المضيء */
+        .welcome-card {
+            background: rgba(30, 41, 59, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 3rem 2rem;
+            border-radius: 24px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            max-width: 400px;
+            width: 90%;
+        }
+
+        /* تصميم اللوجو التقني للمتجر */
+        .logo {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #38bdf8;
+            margin-bottom: 2rem;
+            text-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
+        }
+        .logo .icon {
+            color: #10b981;
+        }
+
+        /* حقول الإدخال والأزرار */
+        .hint { 
+            color: #94a3b8; 
+            margin-bottom: 1.5rem; 
+        }
+        
+        input {
+            width: 100%;
+            padding: 1rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.1);
+            background: rgba(15, 23, 42, 0.6);
+            color: white;
+            font-size: 1rem;
+            outline: none;
+            box-sizing: border-box;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        input:focus { 
+            border-color: #38bdf8; 
+        }
+
+        button {
+            width: 100%;
+            padding: 1rem;
+            border-radius: 12px;
+            border: none;
+            background: #10b981;
+            color: #020617;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        button:hover { 
+            transform: scale(1.02); 
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.4); 
+        }
+
+        /* نصوص الترحيب الإنجليزية المتوهجة */
+        .english-heading { 
+            font-size: 2.4rem; 
+            margin: 0; 
+            font-weight: 800; 
+        }
+        #userGlow { 
+            color: #10b981; 
+            text-shadow: 0 0 10px rgba(16, 185, 129, 0.3); 
+        }
+        .english-sub { 
+            font-size: 1.2rem; 
+            color: #38bdf8; 
+            margin: 0.5rem 0 0 0; 
+        }
+
+        /* 🟢 تصميم زر الرابط النيون الفخم */
+        .store-link {
+            display: inline-block;
+            margin-top: 2rem;
+            padding: 0.8rem 2rem;
+            background: transparent;
+            color: #10b981;
+            border: 2px solid #10b981;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .store-link:hover {
+            background: #10b981;
+            color: #020617;
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.4);
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 🧱 ثانياً: الهيكل البنائي للواجهة (HTML) -->
+    <div class="welcome-card">
+        
+        <!-- اللوجو الاحترافي الثابت في الأعلى -->
+        <div class="logo">
+            <span class="icon">⚡</span> Abo Tiam
+        </div>
+
+        <!-- صندوق إدخال البيانات المبدئي للزائر -->
+        <div id="loginForm">
+            <p class="hint">مرحباً بك، يرجى إدخال اسمك لدخول المتجر:</p>
+            <input type="text" id="usernameInput" placeholder="اكتب اسمك هنا...">
+            <button onclick="enterStore()">دخول المتجر</button>
+        </div>
+
+        <!-- واجهة الترحيب الإنجليزية وبداخلها زر الـ <a> الجديد -->
+        <div id="welcomeMessage" style="display: none;">
+            <h1 class="english-heading">Welcome, <span id="userGlow"></span>!</h1>
+            <p class="english-sub">To Abo Tiam Tech Store</p>
+            
+            <!-- 🛠️ قم بتغيير الكلمة بالعربي أدناه ووضع رابطك الحقيقي مكانها لتفعيله بنفسك -->
+            <a href="./home.html" class="store-link">
+                Enter Official Store 🚀
+            </a>
+        </div>
+
+    </div>
+
+    <!-- ⚙️ ثالثاً: منطق التشغيل والتحكم (JavaScript) -->
+    <script>
+        function enterStore() {
+            const username = document.getElementById('usernameInput').value.trim();
+
+            if (username === "") {
+                alert("من فضلك اكتب اسمك أولاً للمتابعة! 😊");
+                return;
+            }
+
+            document.getElementById('userGlow').textContent = username;
+
+            document.getElementById('loginForm').style.display = 'none';
+            document.getElementById('welcomeMessage').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
