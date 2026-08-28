@@ -3,256 +3,569 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Abo Tiam - المتجر الشامل (60 هاتف)</title>
+    <title>معرض ابو تيام للهواتف الذكية</title>
     <style>
-        :root {
-            --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
-            --card-bg: rgba(30, 41, 59, 0.7);
-            --card-border: rgba(255, 255, 255, 0.08);
-            --accent-color: #10b981;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-        }
-
-        body {
+        * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0b0f19;
+            color: #f1f5f9;
+            padding: 40px 20px;
             min-height: 100vh;
-            background: var(--bg-gradient);
-            color: var(--text-main);
-            font-family: 'Segoe UI', Roboto, sans-serif;
         }
 
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 2rem 1.5rem;
-        }
-
+        /* رأس الصفحة بطابع نيون فخم */
         header {
             text-align: center;
-            margin-bottom: 3rem;
-        }
-
-        header h1 {
-            font-size: 2.5rem;
-            color: #38bdf8;
-            margin: 0 0 0.5rem 0;
-            text-shadow: 0 0 15px rgba(56, 189, 248, 0.3);
-        }
-
-        header p {
-            color: var(--text-muted);
-            margin: 0;
-        }
-
-        .section-title {
-            font-size: 1.8rem;
-            color: #ffffff;
-            margin: 2.5rem 0 1.5rem 0;
-            border-right: 4px solid var(--accent-color);
-            padding-right: 10px;
-        }
-
-        .phone-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2rem;
-        }
-
-        .phone-card {
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
+            margin-bottom: 50px;
+            padding: 35px;
+            background: #111827;
             border-radius: 20px;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid #1f293d;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        header h1 {
+            color: #ffffff;
+            font-size: 32px;
+            margin-bottom: 12px;
+            font-weight: 800;
+        }
+        header p {
+            color: #94a3b8;
+            font-size: 15px;
+        }
+
+        /* شبكة المنتجات */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* تصميم الكارت الداكن */
+        .product-card-link {
             text-decoration: none;
             color: inherit;
-            transition: transform 0.3s ease, border-color 0.3s ease;
+            display: block;
         }
-
+        .phone-card {
+            background: #111827;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 1px solid #1e293b;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
         .phone-card:hover {
-            transform: translateY(-5px);
-            border-color: #25d366;
-            box-shadow: 0 10px 20px rgba(37, 211, 102, 0.1);
+            transform: translateY(-8px);
+            border-color: #3b82f6;
+            box-shadow: 0 12px 25px rgba(59, 130, 246, 0.15);
         }
 
-        .image-box {
-            background: white;
-            height: 200px;
+        /* حاوية الفيديو */
+        .phone-image-wrapper {
+            height: 220px;
+            overflow: hidden;
             display: flex;
             align-items: center;
             justify-content: center;
-            border-bottom: 1px solid var(--card-border);
-            overflow: hidden;
-            padding: 1rem;
-            box-sizing: border-box;
+            background: #0f172a;
+            padding: 10px;
+            position: relative;
+        }
+        .phone-image-wrapper video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 12px;
+            transition: transform 0.4s ease;
+        }
+        .phone-card:hover .phone-image-wrapper video {
+            transform: scale(1.05);
         }
 
-        .image-box img {
-            max-width: 100%;
-            max-height: 100%;
-            object-fit: contain;
+        /* شارة الماركة */
+        .brand-badge {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            background: rgba(59, 130, 246, 0.9);
+            color: #ffffff;
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            z-index: 2;
         }
 
-        .info-box {
-            padding: 1.5rem;
+        /* البيانات الداخلية */
+        .phone-details {
+            padding: 20px;
+            text-align: center;
+            flex-grow: 1;
             display: flex;
             flex-direction: column;
-            flex-grow: 1;
+            justify-content: space-between;
         }
-
-        .phone-name {
-            font-size: 1.2rem;
+        .phone-title {
+            font-size: 18px;
             font-weight: 700;
-            margin: 0 0 0.5rem 0;
+            color: #f8fafc;
+            margin-bottom: 8px;
         }
-
-        .phone-price {
-            font-size: 1.4rem;
-            color: var(--accent-color);
-            font-weight: 800;
-            margin-bottom: 1rem;
-        }
-
         .phone-specs {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            line-height: 1.5;
-            margin: 0 0 1.5rem 0;
-            flex-grow: 1;
+            font-size: 13px;
+            color: #94a3b8;
+            margin-bottom: 16px;
         }
-
-        .whatsapp-btn {
-            display: block;
-            text-align: center;
-            background: #25d366;
-            color: #020617;
-            padding: 0.6rem;
-            border-radius: 10px;
-            font-weight: bold;
-            font-size: 0.9rem;
-            margin-top: auto;
-        }
-
-        .hashtag {
-            align-self: flex-start;
-            background: rgba(56, 189, 248, 0.1);
+        .phone-price {
+            font-size: 14px;
             color: #38bdf8;
-            padding: 0.2rem 0.6rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            background: #1e293b;
+            padding: 6px 12px;
             border-radius: 8px;
-            font-size: 0.75rem;
-            direction: ltr;
-            border: 1px solid rgba(56, 189, 248, 0.2);
-            margin-bottom: 1rem;
+            display: inline-block;
         }
 
-        .back-link {
-            display: block;
-            text-align: center;
-            margin-top: 4rem;
-            color: var(--text-muted);
-            text-decoration: none;
-            font-weight: 600;
+        /* زر الواتساب */
+        .btn-whatsapp {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #10b981;
+            color: #ffffff;
+            padding: 12px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 14px;
+            transition: background 0.3s ease;
+        }
+        .phone-card:hover .btn-whatsapp {
+            background: #059669;
+        }
+        .btn-whatsapp::before {
+            content: "💬";
+            margin-left: 8px;
         }
     </style>
 </head>
 <body>
 
-    <div class="container">
-        <header>
-            <h1>⚡ Abo Tiam Store</h1>
-            <p>المخزون الشامل المحدث - 60 هاتفاً ذكياً جاهزاً للطلب الفوري</p>
-        </header>
+    <header>
+        <h1>📱 معرض ابو تيام للهواتف الذكية</h1>
+        <p>تصفح أحدث الأجهزة واضغط للتواصل المباشر مع ابو تيام عبر الواتساب</p>
+    </header>
 
-        <!-- الأقسام الرئيسية الفارغة التي سيتم ملؤها بالجافا سكريبت فوراً -->
-        <h2 class="section-title">قسم هواتف آبل (30 جهاز iPhone)</h2>
-        <div class="phone-grid" id="iphoneGrid"></div>
+    <div class="products-grid">
 
-        <h2 class="section-title">قسم هواتف سامسونج (30 جهاز Samsung)</h2>
-        <div class="phone-grid" id="samsungGrid"></div>
+        <!-- ===== APPLE (15 DEVICES) ===== -->
+        <a href="https://wa.me/201093966837?text=مرحباً،%20أريد%20الاستفسار%20عن%20iPhone%2015%20Pro%20Max" target="_blank" class="product-card-link">
+            <div class="phone-card">
+                <div class="phone-image-wrapper">
+                    <span class="brand-badge">APPLE</span>
+                    <video autoplay loop muted playsinline><source src="https://assets.mixkit.co/videos/preview/mixkit-holding-a-smartphone-with-a-green-screen-41530-large.mp4" type="video/mp4"></video>
+                </div>
+                <div class="phone-details">
+                    <div><div class="phone-title">iPhone 15 Pro Max</div><div class="phone-specs">256GB | تيتانيوم طبيعي</div></div>
+                    <div><div class="phone-price">السعر وتفاصيل الشراء</div><div class="btn-whatsapp">اطلب عبر واتساب</div></div>
+                </div>
+            </div>
+        </a>
 
-        <a href="index.html" class="back-link">⬅️ العودة لصفحة تسجيل الدخول</a>
+        <a href="https://wa.me/201093966837?text=مرحباً،%20أريد%20الاستفسار%20عن%20iPhone%2015%20Pro" target="_blank" class="product-card-link">
+            <div class="phone-card">
+                <div class="phone-image-wrapper">
+                    <span class="brand-badge">APPLE</span>
+                    <video autoplay loop muted playsinline><source src="https://assets.mixkit.co/videos/preview/mixkit-smartphones-on-a-display-rack-41533-large.mp4" type="video/mp4"></video>
+                </div>
+                <div class="phone-details">
+                    <div><div class="phone-title">iPhone 15 Pro</div><div class="phone-specs">128GB | أزرق تيتانيوم</div></div>
+                    <div><div class="phone-price">السعر وتفاصيل الشراء</div><div class="btn-whatsapp">اطلب عبر واتساب</div></div>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://wa.me/201093966837?text=مرحباً،%20أريد%20الاستفسار%20عن%20iPhone%2015%20Plus" target="_blank" class="product-card-link">
+            <div class="phone-card">
+                <div class="phone-image-wrapper">
+                    <span class="brand-badge">APPLE</span>
+                    <video autoplay loop muted playsinline><source src="https://assets.mixkit.co/videos/preview/mixkit-hands-holding-a-smartphone-close-up-41534-large.mp4" type="video/mp4"></video>
+                </div>
+                <div class="phone-details">
+                    <div><div class="phone-title">iPhone 15 Plus</div><div class="phone-specs">256GB | أسود</div></div>
+                    <div><div class="phone-price">السعر وتفاصيل الشراء</div><div class="btn-whatsapp">اطلب عبر واتساب</div></div>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://wa.me/201093966837?text=مرحباً،%20أريد%20الاستفسار%20عن%20iPhone%2015" target="_blank" class="product-card-link">
+            <div class="phone-card">
+                <div class="phone-image-wrapper">
+                    <span class="brand-badge">APPLE</span>
+                    <video autoplay loop muted playsinline><source src="https://assets.mixkit.co/videos/preview/mixkit-using-a-smartphone-with-a-green-screen-41531-large.mp4" type="video/mp4"></video>
+                </div>
+                <div class="phone-details">
+                    <div><div class="phone-title">iPhone 15</div><div class="phone-specs">128GB | وردي</div></div>
+                    <div><div class="phone-price">السعر وتفاصيل الشراء</div><div class="btn-whatsapp">اطلب عبر واتساب</div></div>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://wa.me/201093966837?text=مرحباً،%20أريد%20الاستفسار%20عن%20iPhone%2014%20Pro%20Max" target="_blank" class="product-card-link">
+            <div class="phone-card">
+                <div class="phone-image-wrapper">
+                    <span class="brand-badge">APPLE</span>
+                    <video autoplay loop muted playsinline><source src="https://assets.mixkit.co/videos/preview/mixkit-holding-a-smartphone-with-a-green-screen-41530-large.mp4" type="video/mp4"></video>
+                </div>
+                <div class="phone-details">
+                    <div><div class="phone-title">iPhone 14 Pro Max</div><div class="phone-specs">256GB | بنفسجي غامق</div></div>
+                    <div><div class="phone-price">السعر وتفاصيل الشراء</div><div class="btn-whatsapp">اطلب عبر واتساب</div></div>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://wa.me/201093966837?text=مرحباً،%20أريد%20الاستفسار%20عن%20iPhone%2014%20Pro" target="_blank" class="product-card-link">
+            <div class="phone-card">
+                <div class="phone-image-wrapper">
+                    <span class="brand-badge">APPLE</span>
+                    <video autoplay loop muted playsinline><source src="https://assets.mixkit.co/videos/preview/mixkit-smartphones-on-a-display-rack-41533-large.mp4" type="video/mp4"></video>
+                </div>
+                <div class="phone-details">
+                    <div><div class="phone-title">iPhone 14 Pro</div><div class="phone-specs">128GB | ذهبي</div></div>
+                    <div><div class="phone-price">السعر وتفاصيل الشراء</div><div class="btn-whatsapp">اطلب عبر واتساب</div></div>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://wa.me/201093966837?text=مرحباً،%20أريد%20الاستفسار%20عن%20iPhone%2014" target="_blank" class="product-card-link">
+            <div class="phone-card">
+                <div class="phone-image-wrapper">
+                    <span class="brand-badge">APPLE</span>
+                    <video autoplay loop muted playsinline><source src="https://assets.mixkit.co/videos/preview/mixkit-hands-holding-a-smartphone-close-up-41534-large.mp4" type="video/mp4"></video>
+                </div>
+                <div class="phone-details">
+                    <div><div class="phone-title">iPhone 14</div><div class="phone-specs">128GB | أزرق</div></div>
+                    <div><div class="phone-price">السعر وتفاصيل الشراء</div><div class="btn-whatsapp">اطلب عبر واتساب</div></div>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://wa.me/201093966837?text=مرحباً،%20أريد%20الاستفسار%20عن%20iPhone%2013%20Pro%20Max" target="_blank" class="product-card-link">
+            <div class="phone-card">
+                <div class="phone-image-wrapper">
+                    <span class="brand-badge">APPLE</span>
+                    <video autoplay loop muted playsinline><source src="https://assets.mixkit.co/videos/preview/mixkit-using-a-smartphone-with-a-green-screen-41531-large.mp4" type="video/mp4"></video>
+                </div>
+                <div class="phone-details">
+                    <div><div class="phone-title">iPhone 13 Pro Max</div><div class="phone-specs">256GB | أزرق سيرا</div></div>
+                    <div><div class="phone-price">السعر وتفاصيل الشراء</div><div class="btn-whatsapp">اطلب عبر واتساب</div></div>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://wa.me/201093966837?text=مرحباً،%20أريد%20الاستفسار%20عن%20iPhone%2013%20Pro" target="_blank" class="product-card-link">
+            <div class="phone-card">
+                <div class="phone-image-wrapper">
+                    <span class="brand-badge">APPLE</span>
+                    <video autoplay loop muted playsinline><source src="https://assets.mixkit.co/videos/preview/mixkit-holding-a-smartphone-with-a-green-screen-41530-large.mp4" type="video/mp4"></video>
+                </div>
+                <div class="phone-details">
+                    <div><div class="phone-title">iPhone 13 Pro</div><div class="phone-specs">128GB | رمادي غامق</div></div>
+                    <div><div class="phone-price">السعر وتفاصيل الشراء</div><div class="btn-whatsapp">اطلب عبر واتساب</div></div>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://wa.me/201093966837?text=مرحباً،%20أريد%20الاستفسار%20عن%20iPhone%2013" target="_blank" class="product-card-link">
+            <div class="phone-card">
+                <div class="phone-image-wrapper">
+                    <span class="brand-badge">APPLE</span>
+                    <video autoplay loop muted playsinline><source src="https://assets.mixkit.co/videos/preview/mixkit-smartphones-on-a-display-rack-41533-large.mp4" type="video/mp4"></video>
+                </div>
+                <div class="phone-details">
+                    <div><div class="phone-title">iPhone 13</div><div class="phone-specs">128GB | أبيض ستلايت</div></div>
+                    <div><div class="phone-price">السعر وتفاصيل الشراء</div><div class="btn-whatsapp">اطلب عبر واتساب</div></div>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://wa.me/201093966837?text=مرحباً،%20أريد%20الاستفسار%20عن%20iPhone%2012%20Pro%20Max" target="_blank" class="product-card-link">
+            <div class="phone-card">
+                <div class="phone-image-wrapper">
+                    <span class="brand-badge">APPLE</span>
+                    <video autoplay loop muted playsinline><source src="https://assets.mixkit.co/videos/preview/mixkit-hands-holding-a-smartphone-close-up-41534-large.mp4" type="video/mp4"></video>
+                </div>
+                <div class="phone-details">
+                    <div><div class="phone-title">iPhone 12 Pro Max</div><div class="phone-specs">128GB | أزرق محيطي</div></div>
+                    <div><div class="phone-price">السعر وتفاصيل الشراء</div><div class="btn-whatsapp">اطلب عبر واتساب</div></div>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://wa.me/201093966837?text=مرحباً،%20أريد%20الاستفسار%20عن%20iPhone%2012" target="_blank" class="product-card-link">
+            <div class="phone-card">
+                <div class="phone-image-wrapper">
+                    <span class="brand-badge">APPLE</span>
+                    <video autoplay loop muted playsinline><source src="https://assets.mixkit.co/videos/preview/mixkit-using-a-smartphone-with-a-green-screen-41531-large.mp4" type="video/mp4"></video>
+                </div>
+                <div class="phone-details">
+                    <div><div class="phone-title">iPhone 12</div><div class="phone-specs">128GB | أسود</div></div>
+                    <div><div class="phone-price">السعر وتفاصيل الشراء</div><div class="btn-whatsapp">اطلب عبر واتساب</div></div>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://wa.me/201093966837?text=مرحباً،%20أريد%20الاستفسار%20عن%20iPhone%2011%20Pro%20Max" target="_blank" class="product-card-link">
+            <div class="phone-card">
+                <div class="phone-image-wrapper">
+                    <span class="brand-badge">APPLE</span>
+                    <video autoplay loop muted playsinline><source src="https://assets.mixkit.co/videos/preview/mixkit-holding-a-smartphone-with-a-green-screen-41530-large.mp4" type="video/mp4"></video>
+                </div>
+                <div class="phone-details">
+                    <div><div class="phone-title">iPhone 11 Pro Max</div><div class="phone-specs">256GB | أخضر ليلي</div></div>
+                    <div><div class="phone-price">السعر وتفاصيل الشراء</div><div class="btn-whatsapp">اطلب عبر واتساب</div></div>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://wa.me/201093966837?text=مرحباً،%20أريد%20الاستفسار%20عن%20iPhone%2011" target="_blank" class="product-card-link">
+            <div class="phone-card">
+                <div class="phone-image-wrapper">
+                    <span class="brand-badge">APPLE</span>
+                    <video autoplay loop muted playsinline><source src="https://assets.mixkit.co/videos/preview/mixkit-smartphones-on-a-display-rack-41533-large.mp4" type="video/mp4"></video>
+                </div>
+                <div class="phone-details">
+                    <div><div class="phone-title">iPhone 11</div><div class="phone-specs">128GB | بنفسجي</div></div>
+                    <div><div class="phone-price">السعر وتفاصيل الشراء</div><div class="btn-whatsapp">اطلب عبر واتساب</div></div>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://wa.me/201093966837?text=مرحباً،%20أريد%20الاستفسار%20عن%20iPhone%20SE%202022" target="_blank" class="product-card-link">
+            <div class="phone-card">
+                <div class="phone-image-wrapper">
+                    <span class="brand-badge">APPLE</span>
+                    <video autoplay loop muted playsinline><source src="https://assets.mixkit.co/videos/preview/mixkit-hands-holding-a-smartphone-close-up-41534-large.mp4" type="video/mp4"></video>
+                </div>
+                <div class="phone-details">
+                    <div><div class="phone-title">iPhone SE (2022)</div><div class="phone-specs">64GB | أحمر</div></div>
+                    <div><div class="phone-price">السعر وتفاصيل الشراء</div><div class="btn-whatsapp">اطلب عبر واتساب</div></div>
+                </div>
+            </div>
+        </a>
+
+        <!-- ===== SAMSUNG (10 DEVICES) ===== -->
+        <a href="https://wa.me/201093966837?text=مرحباً،%20أريد%20الاستفسار%20عن%20Galaxy%20S24%20Ultra" target="_blank" class="product-card-link">
+            <div class="phone-card">
+                <div class="phone-image-wrapper">
+                    <span class="brand-badge">SAMSUNG</span>
+                    <video autoplay loop muted playsinline><source src="https://assets.mixkit.co/videos/preview/mixkit-using-a-smartphone-with-a-green-screen-41531-large.mp4" type="video/mp4"></video>
+                </div>
+                <div class="phone-details">
+                    <div><div class="phone-title">Galaxy S24 Ultra</div><div class="phone-specs">512GB | رمادي تيتانيوم</div></div>
+                    <div><div class="phone-price">السعر وتفاصيل الشراء</div><div class="btn-whatsapp">اطلب عبر واتساب</div></div>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://wa.me/201093966837?text=مرحباً،%20أريد%20الاستفسار%20عن%20Galaxy%20S24%20Plus" target="_blank" class="product-card-link">
+            <div class="phone-card">
+                <div class="phone-image-wrapper">
+                    <span class="brand-badge">SAMSUNG</span>
+                    <video autoplay loop muted playsinline><source src="https://assets.mixkit.co/videos/preview/mixkit-holding-a-smartphone-with-a-green-screen-41530-large.mp4" type="video/mp4"></video>
+                </div>
+                <div class="phone-details">
+                    <div><div class="phone-title">Galaxy S24+</div><div class="phone-specs">256GB | أسود ملكي</div></div>
+                    <div><div class="phone-price">السعر وتفاصيل الشراء</div><div class="btn-whatsapp">اطلب عبر واتساب</div></div>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://wa.me/201093966837?text=مرحباً،%20أريد%20الاستفسار%20عن%20Galaxy%20S23%20Ultra" target="_blank" class="product-card-link">
+            <div class="phone-card">
+                <div class="phone-image-wrapper">
+                    <span class="brand-badge">SAMSUNG</span>
+                    <video autoplay loop muted playsinline><source src="https://assets.mixkit.co/videos/preview/mixkit-smartphones-on-a-display-rack-41533-large.mp4" type="video/mp4"></video>
+                </div>
+                <div class="phone-details">
+                    <div><div class="phone-title">Galaxy S23 Ultra</div><div class="phone-specs">256GB | اخضر زيتوني</div></div>
+                    <div><div class="phone-price">السعر وتفاصيل الشراء</div><div class="btn-whatsapp">اطلب عبر واتساب</div></div>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://wa.me/201093966837?text=مرحباً،%20أريد%20الاستفسار%20عن%20Galaxy%20Z%20Fold%205" target="_blank" class="product-card-link">
+            <div class="phone-card">
+                <div class="phone-image-wrapper">
+                    <span class="brand-badge">SAMSUNG</span>
+                    <video autoplay loop muted playsinline><source src="https://assets.mixkit.co/videos/preview/mixkit-hands-holding-a-smartphone-close-up-41534-large.mp4" type="video/mp4"></video>
+                </div>
+                <div class="phone-details">
+                    <div><div class="phone-title">Galaxy Z Fold 5</div><div class="phone-specs">512GB | أزرق ثلجي</div></div>
+                    <div><div class="phone-price">السعر وتفاصيل الشراء</div><div class="btn-whatsapp">اطلب عبر واتساب</div></div>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://wa.me/201093966837?text=مرحباً،%20أريد%20الاستفسار%20عن%20Galaxy%20Z%20Flip%205" target="_blank" class="product-card-link">
+            <div class="phone-card">
+                <div class="phone-image-wrapper">
+                    <span class="brand-badge">SAMSUNG</span>
+                    <video autoplay loop muted playsinline><source src="https://assets.mixkit.co/videos/preview/mixkit-using-a-smartphone-with-a-green-screen-41531-large.mp4" type="video/mp4"></video>
+                </div>
+                <div class="phone-details">
+                    <div><div class="phone-title">Galaxy Z Flip 5</div><div class="phone-specs">256GB | نعناعي</div></div>
+                    <div><div class="phone-price">السعر وتفاصيل الشراء</div><div class="btn-whatsapp">اطلب عبر واتساب</div></div>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://wa.me/201093966837?text=مرحباً،%20أريد%20الاستفسار%20عن%20Galaxy%20A55" target="_blank" class="product-card-link">
+            <div class="phone-card">
+                <div class="phone-image-wrapper">
+                    <span class="brand-badge">SAMSUNG</span>
+                    <video autoplay loop muted playsinline><source src="https://assets.mixkit.co/videos/preview/mixkit-holding-a-smartphone-with-a-green-screen-41530-large.mp4" type="video/mp4"></video>
+                </div>
+                <div class="phone-details">
+                    <div><div class="phone-title">Galaxy A55 5G</div><div class="phone-specs">256GB | ثلجي ممتع</div></div>
+                    <div><div class="phone-price">السعر وتفاصيل الشراء</div><div class="btn-whatsapp">اطلب عبر واتساب</div></div>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://wa.me/201093966837?text=مرحباً،%20أريد%20الاستفسار%20عن%20Galaxy%20A35" target="_blank" class="product-card-link">
+            <div class="phone-card">
+                <div class="phone-image-wrapper">
+                    <span class="brand-badge">SAMSUNG</span>
+                    <video autoplay loop muted playsinline><source src="https://assets.mixkit.co/videos/preview/mixkit-smartphones-on-a-display-rack-41533-large.mp4" type="video/mp4"></video>
+                </div>
+                <div class="phone-details">
+                    <div><div class="phone-title">Galaxy A35 5G</div><div class="phone-specs">128GB | كحلي</div></div>
+                    <div><div class="phone-price">السعر وتفاصيل الشراء</div><div class="btn-whatsapp">اطلب عبر واتساب</div></div>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://wa.me/201093966837?text=مرحباً،%20أريد%20الاستفسار%20عن%20Galaxy%20A25" target="_blank" class="product-card-link">
+            <div class="phone-card">
+                <div class="phone-image-wrapper">
+                    <span class="brand-badge">SAMSUNG</span>
+                    <video autoplay loop muted playsinline><source src="https://assets.mixkit.co/videos/preview/mixkit-hands-holding-a-smartphone-close-up-41534-large.mp4" type="video/mp4"></video>
+                </div>
+                <div class="phone-details">
+                    <div><div class="phone-title">Galaxy A25 5G</div><div class="phone-specs">128GB | أزرق فاتح</div></div>
+                    <div><div class="phone-price">السعر وتفاصيل الشراء</div><div class="btn-whatsapp">اطلب عبر واتساب</div></div>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://wa.me/201093966837?text=مرحباً،%20أريد%20الاستفسار%20عن%20Galaxy%20A15" target="_blank" class="product-card-link">
+            <div class="phone-card">
+                <div class="phone-image-wrapper">
+                    <span class="brand-badge">SAMSUNG</span>
+                    <video autoplay loop muted playsinline><source src="https://assets.mixkit.co/videos/preview/mixkit-using-a-smartphone-with-a-green-screen-41531-large.mp4" type="video/mp4"></video>
+                </div>
+                <div class="phone-details">
+                    <div><div class="phone-title">Galaxy A15</div><div class="phone-specs">128GB | أسود</div></div>
+                    <div><div class="phone-price">السعر وتفاصيل الشراء</div><div class="btn-whatsapp">اطلب عبر واتساب</div></div>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://wa.me/201093966837?text=مرحباً،%20أريد%20الاستفسار%20عن%20Galaxy%20S23%20FE" target="_blank" class="product-card-link">
+            <div class="phone-card">
+                <div class="phone-image-wrapper">
+                    <span class="brand-badge">SAMSUNG</span>
+                    <video autoplay loop muted playsinline><source src="https://assets.mixkit.co/videos/preview/mixkit-holding-a-smartphone-with-a-green-screen-41530-large.mp4" type="video/mp4"></video>
+                </div>
+                <div class="phone-details">
+                    <div><div class="phone-title">Galaxy S23 FE</div><div class="phone-specs">256GB | نعناعي</div></div>
+                    <div><div class="phone-price">السعر وتفاصيل الشراء</div><div class="btn-whatsapp">اطلب عبر واتساب</div></div>
+                </div>
+            </div>
+        </a>
+
+        <!-- ===== REALME (5 DEVICES) ===== -->
+        <a href="https://wa.me/201093966837?text=مرحباً،%20أريد%20الاستفسار%20عن%20Realme%20GT%205%20Pro" target="_blank" class="product-card-link">
+            <div class="phone-card">
+                <div class="phone-image-wrapper">
+                    <span class="brand-badge">REALME</span>
+                    <video autoplay loop muted playsinline><source src="https://assets.mixkit.co/videos/preview/mixkit-smartphones-on-a-display-rack-41533-large.mp4" type="video/mp4"></video>
+                </div>
+                <div class="phone-details">
+                    <div><div class="phone-title">Realme GT 5 Pro</div><div class="phone-specs">256GB | برتقالي جلدي</div></div>
+                    <div><div class="phone-price">السعر وتفاصيل الشراء</div><div class="btn-whatsapp">اطلب عبر واتساب</div></div>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://wa.me/201093966837?text=مرحباً،%20أريد%20الاستفسار%20عن%20Realme%2012%20Pro%20Plus" target="_blank" class="product-card-link">
+            <div class="phone-card">
+                <div class="phone-image-wrapper">
+                    <span class="brand-badge">REALME</span>
+                    <video autoplay loop muted playsinline><source src="https://assets.mixkit.co/videos/preview/mixkit-hands-holding-a-smartphone-close-up-41534-large.mp4" type="video/mp4"></video>
+                </div>
+                <div class="phone-details">
+                    <div><div class="phone-title">Realme 12 Pro+</div><div class="phone-specs">512GB | أزرق بحري</div></div>
+                    <div><div class="phone-price">السعر وتفاصيل الشراء</div><div class="btn-whatsapp">اطلب عبر واتساب</div></div>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://wa.me/201093966837?text=مرحباً،%20أريد%20الاستفسار%20عن%20Realme%2011%20Pro" target="_blank" class="product-card-link">
+            <div class="phone-card">
+                <div class="phone-image-wrapper">
+                    <span class="brand-badge">REALME</span>
+                    <video autoplay loop muted playsinline><source src="https://assets.mixkit.co/videos/preview/mixkit-using-a-smartphone-with-a-green-screen-41531-large.mp4" type="video/mp4"></video>
+                </div>
+                <div class="phone-details">
+                    <div><div class="phone-title">Realme 11 Pro</div><div class="phone-specs">256GB | بيج جلدي</div></div>
+                    <div><div class="phone-price">السعر وتفاصيل الشراء</div><div class="btn-whatsapp">اطلب عبر واتساب</div></div>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://wa.me/201093966837?text=مرحباً،%20أريد%20الاستفسار%20عن%20Realme%20C67" target="_blank" class="product-card-link">
+            <div class="phone-card">
+                <div class="phone-image-wrapper">
+                    <span class="brand-badge">REALME</span>
+                    <video autoplay loop muted playsinline><source src="https://assets.mixkit.co/videos/preview/mixkit-holding-a-smartphone-with-a-green-screen-41530-large.mp4" type="video/mp4"></video>
+                </div>
+                <div class="phone-details">
+                    <div><div class="phone-title">Realme C67</div><div class="phone-specs">256GB | أخضر مشرّق</div></div>
+                    <div><div class="phone-price">السعر وتفاصيل الشراء</div><div class="btn-whatsapp">اطلب عبر واتساب</div></div>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://wa.me/201093966837?text=مرحباً،%20أريد%20الاستفسار%20عن%20Realme%20C53" target="_blank" class="product-card-link">
+            <div class="phone-card">
+                <div class="phone-image-wrapper">
+                    <span class="brand-badge">REALME</span>
+                    <video autoplay loop muted playsinline><source src="https://assets.mixkit.co/videos/preview/mixkit-smartphones-on-a-display-rack-41533-large.mp4" type="video/mp4"></video>
+                </div>
+                <div class="phone-details">
+                    <div><div class="phone-title">Realme C53</div><div class="phone-specs">128GB | ذهبي</div></div>
+                    <div><div class="phone-price">السعر وتفاصيل الشراء</div><div class="btn-whatsapp">اطلب عبر واتساب</div></div>
+                </div>
+            </div>
+        </a>
+
     </div>
 
-    <script>
-        const myNumber = "201093966837"; // رقم واتسابك الفعلي المربوط مسبقاً [INDEX]
-
-        // توليد الـ 30 جهاز آيفون تلقائياً ببيانات وأسعار وسلاسل مختلفة ومواصفات منوعة [INDEX]
-        const iphones = [];
-        const iphoneModels = ["15 Pro Max", "15 Pro", "15 Plus", "15", "14 Pro Max", "14 Pro", "14 Plus", "14", "13 Pro Max", "13 Pro", "13", "12 Pro Max", "12 Pro", "12", "11 Pro Max", "11", "SE 2022", "XS Max", "XS", "XR"];
-        const storageOptions = ["512 جيجابايت", "256 جيجابايت", "128 جيجابايت"];
-        
-        for (let i = 1; i <= 30; i++) {
-            let model = iphoneModels[(i - 1) % iphoneModels.length];
-            let storage = storageOptions[i % storageOptions.length];
-            let price = (5000 - (i * 120)) + " ريال";
-            if (i > 15) price = (2500 - (i * 50)) + " ريال"; // تدرج الأسعار ليكون منطقياً [INDEX]
-            
-            iphones.push({
-                name: `iPhone ${model}`,
-                price: price,
-                specs: `إصدار متميز بسعة ${storage}، معالج Apple فائق القوة وكاميرات احترافية نقية بدقة عالية.`,
-                hashtag: `#iphone_${model.toLowerCase().replace(/ /g, '_')}_vol${i}`,
-                image: "https://unsplash.com"
-            });
-        }
-
-        // توليد الـ 30 جهاز سامسونج تلقائياً ببيانات منوعة تملأ المتجر [INDEX]
-        const samsungs = [];
-        const samsungModels = ["S24 Ultra", "S24 Plus", "S24", "S23 Ultra", "S23 Plus", "S23", "S22 Ultra", "S22", "A55 5G", "A35 5G", "A25 5G", "A15 5G", "M54 5G", "M34 5G", "Z Fold 5", "Z Flip 5", "S21 Ultra", "A73 5G", "A54 5G", "A34 5G"];
-        
-        for (let i = 1; i <= 30; i++) {
-            let model = samsungModels[(i - 1) % samsungModels.length];
-            let storage = storageOptions[i % storageOptions.length];
-            let price = (5200 - (i * 130)) + " ريال";
-            if (i > 15) price = (2200 - (i * 40)) + " ريال";
-            
-            samsungs.push({
-                name: `Samsung Galaxy ${model}`,
-                price: price,
-                specs: `جهاز جبار يدعم شبكات الجيل الخامس، سعة ${storage}، شاشة أموليد فائقة السلاسة مع بطارية ضخمة تخدمك طويلاً.`,
-                hashtag: `#galaxy_${model.toLowerCase().replace(/ /g, '_')}_vol${i}`,
-                image: "https://unsplash.com"
-            });
-        }
-
-        // دالة حقن ورسم كروت الـ 60 هاتف داخل صفحة الـ HTML ديناميكياً لتشغيل المتجر أوفلاين فورا [INDEX]
-        function displayCategory(phonesArray, containerId) {
-            const grid = document.getElementById(containerId);
-            
-            phonesArray.forEach(phone => {
-                // تشفير نص الرسالة ليحمل (الاسم، السعر، والمواصفات الكاملة للكرت) تلقائياً [INDEX]
-                const textMessage = encodeURIComponent(`طلب شراء من متجر أبو تيام:\n- الجهاز: ${phone.name}\n- السعر: ${phone.price}\n- المواصفات: ${phone.specs}`);
-                const whatsappUrl = `https://wa.me{myNumber}?text=${textMessage}`;
-
-                const card = document.createElement('a');
-                card.className = 'phone-card';
-                card.href = whatsappUrl;
-                card.target = "_blank";
-                
-                card.innerHTML = `
-                    <div class="image-box">
-                        <img src="${phone.image}" alt="${phone.name}" onerror="this.onerror=null; this.parentElement.innerHTML='📸 صورة المعاينة';">
-                    </div>
-                    <div class="info-box">
-                        <h3 class="phone-name">${phone.name}</h3>
-                        <div class="phone-price">${phone.price}</div>
-                        <p class="phone-specs">${phone.specs}</p>
-                        <span class="hashtag">${phone.hashtag}</span>
-                        <div class="whatsapp-btn">اطلب عبر واتساب 💬</div>
-                    </div>
-                `;
-                grid.appendChild(card);
-            });
-        }
-
-        // تشغيل كود بناء الـ 60 هاتف فور فتح الصفحة مباشرة [INDEX]
-        document.addEventListener('DOMContentLoaded', () => {
-            displayCategory(iphones, 'iphoneGrid');
-            displayCategory(samsungs, 'samsungGrid');
-        });
-    </script>
 </body>
 </html>
